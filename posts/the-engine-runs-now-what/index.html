@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script defer data-domain="jonmagic.com" src="https://plausible.io/js/script.pageview-props.outbound-links.js"
+  event-page_type="post"
+  event-page_slug="the-engine-runs-now-what" event-path="/posts/the-engine-runs-now-what/" event-year="2026"></script>
+<script>window.plausible = window.plausible || function() { (window.plausible.q = window.plausible.q || []).push(arguments) }</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Engine Runs. Now What?</title>
+
+
+<meta property="og:title" content="The Engine Runs. Now What?">
+<meta property="og:description" content="A week into running the continuous software engine I built at work across four repositories, how I am trying to tell real engineering from commit-count theater, and what comes next when human review is still the real bottleneck.">
+<meta property="og:url" content="https://jonmagic.com/posts/the-engine-runs-now-what/">
+<meta property="og:site_name" content="jonmagic.com">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://jonmagic.com/images/posts/the-engine-runs-now-what/social.webp">
+<meta property="og:locale" content="en_US">
+
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="The Engine Runs. Now What?">
+<meta name="twitter:description" content="A week into running the continuous software engine I built at work across four repositories, how I am trying to tell real engineering from commit-count theater, and what comes next when human review is still the real bottleneck.">
+
+
+<meta name="description" content="A week into running the continuous software engine I built at work across four repositories, how I am trying to tell real engineering from commit-count theater, and what comes next when human review is still the real bottleneck.">
+<meta name="author" content="Jonathan Hoyt">
+
+
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+
+<link rel="stylesheet" href="/css/index.css">
+<link rel="alternate" type="application/atom+xml" title="JonMagic.com RSS Feed" href="/feed.xml">
+
+</head>
+
+
+<body class="accent-red">
+  
+  <nav class="site-nav" aria-label="Primary">
+  <div class="nav-container">
+    <a class="nav-brand" href="/">
+      <span class="nav-brand-name">jonmagic</span><span class="nav-brand-dot">.com</span>
+    </a>
+
+    <div class="nav-main">
+      <ul class="nav-links">
+        <li><a href="/posts/">Writing</a></li>
+        <li><a href="/merch/">Merch</a></li>
+        <li><a href="/projects/">Projects</a></li>
+        <li><a href="/about/">About</a></li>
+      </ul>
+
+      <div class="social-links">
+        <a href="/search/" title="Search posts" class="social-link">
+          <svg class="social-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            <circle cx="11" cy="11" r="7"/>
+            <line x1="20" y1="20" x2="16.5" y2="16.5"/>
+          </svg>
+          <span class="visually-hidden">Search</span>
+        </a>
+        <a href="https://github.com/jonmagic" title="GitHub Profile" class="social-link">
+          <svg class="social-icon" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+            <path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.57.1.78-.25.78-.55v-1.93c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.72.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.16 1.18a10.96 10.96 0 0 1 2.87-.39c.97 0 1.95.13 2.87.39 2.2-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.73.8 1.18 1.82 1.18 3.08 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.07.78 2.16v3.2c0 .31.21.66.79.55A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/>
+          </svg>
+          <span class="visually-hidden">GitHub</span>
+        </a>
+        <a href="https://linkedin.com/in/jonmagic" title="LinkedIn Profile" class="social-link">
+          <svg class="social-icon" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+            <path d="M4.98 3.5A2.5 2.5 0 1 1 4.97 8.5 2.5 2.5 0 0 1 4.98 3.5zM3 9.5h4V21H3V9.5zm6.5 0h3.83v1.57h.05a4.2 4.2 0 0 1 3.78-2.07c4.04 0 4.79 2.66 4.79 6.11V21h-4v-5.06c0-1.21-.02-2.77-1.69-2.77-1.7 0-1.96 1.32-1.96 2.68V21h-4V9.5z"/>
+          </svg>
+          <span class="visually-hidden">LinkedIn</span>
+        </a>
+        <a href="/feed.xml" title="RSS Feed" class="social-link">
+          <svg class="social-icon" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false">
+            <path d="M5 3a16 16 0 0 1 16 16 1.5 1.5 0 0 1-3 0A13 13 0 0 0 5 6a1.5 1.5 0 0 1 0-3zm0 6a10 10 0 0 1 10 10 1.5 1.5 0 0 1-3 0 7 7 0 0 0-7-7 1.5 1.5 0 0 1 0-3zm1.5 7.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5z"/>
+          </svg>
+          <span class="visually-hidden">RSS Feed</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+  <div class="page layout-main">
+    <main class="content">
+      
+      <div class="post-date-container">
+        <span id="post-date-typing" class="post-date-typing" data-date="2026-11-30"></span>
+      </div>
+      
+      
+      <h1 class="site-title">The Engine Runs. Now What?</h1>
+      <p>I went on a couple of long walks over the weekend talking through everything that happened over the past seven days, partly to clear my head and partly because I wanted to figure out if I was fooling myself.</p>
+<p>Last Monday I published <a href="/posts/building-a-continuous-software-engine-the-hard-way/">Building a Continuous Software Engine the Hard Way</a> when the engine I built at work wasn’t even 24 hours old. Back then the whole bar was just whether it would stay upright another night without me babysitting it, or if I’d wake up to another mess and have to start over yet again.</p>
+<p>Seven days in, it’s still humming along under <code>launchd</code> on my Mac, and on Friday night I pointed it at a fourth repository. Across all four repos it has landed 924 verified tasks.</p>
+<p>Honestly, my first reaction to seeing a number like 924 is skepticism. Commit counts are too easy to game. An agent can burn through hundreds of tiny changes renaming variables and writing generous tests and make a chart look busy while shipping nothing useful. So all week I kept asking myself one question. Is this machine actually shipping real capabilities and features that hold up, and how do I show that when I can’t share the internal code or even name the projects?</p>
+<p>The best proof I have right now is what happened when four separate repositories had to depend on each other, what the engine threw in the trash before it touched <code>main</code>, a couple of hard benchmark receipts, and an open-source sibling repo anyone can click into today.</p>
+<h2 id="four-layers-pushing-back-on-each-other" tabindex="-1"><a class="heading-anchor" href="#four-layers-pushing-back-on-each-other" aria-hidden="true">#</a> Four layers pushing back on each other</h2>
+<p>Toy demos look great right up until one piece of code actually has to use another piece of code under a real workload. What made this week feel different was watching all four repositories stack up on top of each other so gaps at the top kept forcing real fixes all the way down to the bottom.</p>
+<figure>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="/images/posts/the-engine-runs-now-what/stack-downward-pressure-dark.webp">
+    <img src="/images/posts/the-engine-runs-now-what/stack-downward-pressure-light.webp" alt="Four-layer stack diagram showing requirements propagating downward from a larger internal application to the streaming library, the embedded storage engine, and the continuous engine built at work" width="100%" loading="lazy">
+  </picture>
+</figure>
+<p>I can’t talk about the business problem the fourth project solves, only that it’s a larger internal project built on top of the streaming library, which uses the embedded storage engine underneath. The minute I pointed the engine at that fourth repo on Friday night, real workloads started poking holes in everything below it.</p>
+<p>The bigger project needed KQL window math the streaming library didn’t have yet, like overlapping hopping windows filtered by distinct-count ratios, rounded shares, and mean durations. So those requirements went straight down into the streaming library.</p>
+<p>At the same time, the streaming library swapped out SQLite for the custom embedded storage engine as its working-state backend, and that blew up assumptions synthetic benchmarks had never touched. Overnight the storage engine stopped chasing abstract RocksDB numbers and started fixing real caller pain, like compacting scratch space from 98 MB down to 9.5 MB and making flushes and compactions cleanly retryable when the storage engine disk runs out of space.</p>
+<p>Then having sibling repos depend on each other’s compiled builds broke assumptions in the engine I built at work. When an upstream library landed a commit, downstream repos needed fresh builds without picking up uncommitted local edits or a broken checkout. So over the last two days the engine had to build automatic sibling rebuilds, stale-build warnings on its own dashboard, and fail-closed fleet rollouts that stop advancing if you pause or drain a checkout.</p>
+<p>Slop falls apart fast when four layers are leaning on each other like that.</p>
+<h2 id="why-418-rejected-diffs-is-my-favorite-number" tabindex="-1"><a class="heading-anchor" href="#why-418-rejected-diffs-is-my-favorite-number" aria-hidden="true">#</a> Why 418 rejected diffs is my favorite number</h2>
+<p>If you want to know whether a continuous engine has real standards or is just rubber-stamping agent output, don’t look at what landed. Open the SQLite ledger and look at everything it refused to land.</p>
+<figure>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="/images/posts/the-engine-runs-now-what/honest-ledger-dark.webp">
+    <img src="/images/posts/the-engine-runs-now-what/honest-ledger-light.webp" alt="Dot-matrix chart of 1,360 recorded attempts across the three core repositories showing 658 promoted, 418 rejected by fresh review, 121 check failures, 53 network drops, 34 livelocks, and strict first-try rates climbing from 53.8 percent to 79.2 percent" width="100%" loading="lazy">
+  </picture>
+</figure>
+<p>Early in the week, seeing nearly a third of attempts bounce off independent review made me wonder if my prompts were too loose. By day five I realized those rejections are the whole reason I can close my laptop, go for a walk, and not dread what I’m going to find when I get back. I went back and audited those rejections too, just to make sure the engine wasn’t mostly tripping over its own formatting rules, and roughly three out of four turned out to be real bugs, broken contracts, or builders trying to weaken tests rather than style nits.</p>
+<p>And the whole setup got steadier as the guardrails tightened. First-try completions jumped sharply in the second half of the week, and when the fourth repo spun up on Friday night with all of those rules already in place, nine out of ten tasks passed checks and fresh review on the very first try.</p>
+<h2 id="eight-tries-to-beat-sqlite%2C-and-knowing-when-to-throw-away-a-win" tabindex="-1"><a class="heading-anchor" href="#eight-tries-to-beat-sqlite%2C-and-knowing-when-to-throw-away-a-win" aria-hidden="true">#</a> Eight tries to beat SQLite, and knowing when to throw away a win</h2>
+<p>One task this week made the review gates concrete for me. Wiring the custom storage engine into the streaming library as a pluggable working-state backend didn’t land on the first try, or the second, or the fifth.</p>
+<p>It took eight attempts.</p>
+<p>Seven times in a row, a fresh reviewer read the diff and sent it back, catching a candidate-store leak and a missing package contract along the way. On attempt eight it finally cleared the full test suite and thousands of crash-recovery replays, and came out 11x faster than SQLite.</p>
+<figure>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="/images/posts/the-engine-runs-now-what/benchmarks-and-reverts-dark.webp">
+    <img src="/images/posts/the-engine-runs-now-what/benchmarks-and-reverts-light.webp" alt="Comparison chart pairing the 11.1x working-state speedup over SQLite after 8 review attempts with seven storage engine benchmark candidates showing faster kernels reverted when they exceeded the 1.05x peak RSS limit" width="100%" loading="lazy">
+  </picture>
+</figure>
+<p>The other half of that was watching the storage engine throw away its own speedups. Every time a faster kernel crept past the memory ceiling or tripped a GC check, the engine reverted it and logged why.</p>
+<p>I know plenty of tired engineers (myself included at 11 PM) who would be tempted to keep a 44% speedup and tell themselves they’ll clean up memory usage next week. The machine just obeyed the gate and moved on.</p>
+<h2 id="watching-for-the-bloat-i-burned-down-last-week" tabindex="-1"><a class="heading-anchor" href="#watching-for-the-bloat-i-burned-down-last-week" aria-hidden="true">#</a> Watching for the bloat I burned down last week</h2>
+<p>After throwing away a 27,000-line harness a week ago, my biggest worry all week was that the replacement would quietly bloat right back into a ball of mud I couldn’t hold in my head.</p>
+<p>So every couple of days I checked two things, whether real capabilities were actually adding up across the repos and whether the engine itself was staying small enough to read.</p>
+<figure>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="/images/posts/the-engine-runs-now-what/capabilities-and-guardrail-dark.webp">
+    <img src="/images/posts/the-engine-runs-now-what/capabilities-and-guardrail-light.webp" alt="Seven-day capability progression across the work engine, streaming library, and storage engine alongside codebase size bars showing the work engine at 13,804 lines across 68 files with its largest file pinned at 450 lines" width="100%" loading="lazy">
+  </picture>
+</figure>
+<p>Even after a full week of self-hosting, the engine is still half the size of the harness I threw away a week ago, still down to one runtime dependency, and its biggest source file sits right at 450 lines because the lint gate refuses anything longer. One night a dashboard file crept up against that cap and the engine split it into smaller modules on its own before landing the feature.</p>
+<h2 id="turning-my-own-guide-loose-on-maxxing" tabindex="-1"><a class="heading-anchor" href="#turning-my-own-guide-loose-on-maxxing" aria-hidden="true">#</a> Turning my own guide loose on maxxing</h2>
+<p>The frustrating thing about everything I just talked through is that it all lives in private work repos. At some point “trust me, the private repos are doing cool stuff” only goes so far.</p>
+<p>So over the weekend I spun up <a href="https://github.com/jonmagic/maxxing"><code>jonmagic/maxxing</code></a> as an open-source sibling I could actually point people to, and to find out if the <a href="https://thisistheway.to/engine">Build a Continuous Software Engine</a> guide I published last Monday and updated over the weekend was good enough for an agent to build one from scratch. I handed an agent <a href="https://thisistheway.to/engine/llms-full.txt"><code>thisistheway.to/engine/llms-full.txt</code></a> and gave it a multilingual ambition, starting in C# with OpenAI within an allowance and GitHub Copilot for overflow and independent review, then having each language bootstrap the next once it could build itself and hand off.</p>
+<figure>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="/images/posts/the-engine-runs-now-what/closed-loop-maxxing-dark.webp">
+    <img src="/images/posts/the-engine-runs-now-what/closed-loop-maxxing-light.webp" alt="Closed feedback loop diagram from the work engine to thisistheway.to/engine to jonmagic/maxxing bootstrapping five languages, through an honest gap audit and guide upgrade, back into maxxing upgrading itself" width="100%" loading="lazy">
+  </picture>
+</figure>
+<p>It built a clean C# kernel with isolated verification, independent review, health checks, compare-and-swap branch updates, and Git-trailer replay, then handed off to the next language and kept going. By Sunday afternoon <a href="https://github.com/jonmagic/maxxing"><code>jonmagic/maxxing</code></a> was at 79 commits across five languages, moving from C# to Swift to Ruby to TypeScript and into Go.</p>
+<p>For a few minutes I thought the guide had worked.</p>
+<p>Then I compared <code>maxxing</code> side by side against the engine I built at work and saw what I had missed. It had moved on to the next language before finishing everything the first engine actually needed, and carried that same gap down the chain. Even with five languages in progress, <code>maxxing</code> had only built maybe 25% to 30% of what makes the real engine run overnight. It built a bounded sequential queue that stopped on the first failure and asked models for raw file edits instead of running tool-using coding agents. No continuous loop, no ambition planner, no watchdogs, no retry ladder, and no culprit rollback.</p>
+<p>When I looked back at <a href="https://thisistheway.to/engine">thisistheway.to/engine</a> to see why, almost every missing piece was already mentioned somewhere, but the guide read like a conceptual reference with no build order and no clear definition of when handoff is actually done. So the agent treated “land one self-build” as ready to hand off and moved straight on to the next language.</p>
+<p>That gap turned out to be useful. I ran a panel of author and judge agents over both repos to fix the guide in <a href="https://github.com/jonmagic/thisistheway.to/pull/1">PR #1</a>, adding a concrete build order, handoff rules, tool-using worker recipes, and stricter fault proofs while keeping the overview readable for humans first. I couldn’t just point <code>maxxing</code> at that <a href="https://github.com/jonmagic/thisistheway.to/compare/jonmagic-engine-guide-author-a">guide update</a> and let it fix itself yet, because without a planner, tool-using workers, or real retry recovery it hadn’t crossed the minimum threshold for self-improvement. So on Sunday afternoon I used an agent to turn those missing pieces into explicit goals and started having <code>maxxing</code>’s implementations round-robin through them until they could actually take over.</p>
+<p>Watching <code>maxxing</code> go through that taught me something I hadn’t spelled out well enough in the guide. You don’t just flip a switch and get an autonomous engine. At the start you use your favorite coding agent, like Copilot, Claude, or Codex, working against the guide to build the first small kernel, wire up the gates, fix whatever wedges, and turn missing pieces into concrete goals. Those agents are the scaffolding that gets things moving, and you stay close enough to intervene while the early bugs shake out.</p>
+<p>This reminded me of the story I read about <a href="https://www.thesr71blackbird.com/History/CIA/starting-the-sr-71-blackbirds-j58-engines-ag330-start-cart">how they start an SR-71</a>, rolling out a start cart with two V8 engines to deliver the massive torque needed just to get the jet turbine spinning. Unlike the SR-71, once one of these engines crosses the minimum threshold and stops needing constant interventions, you can unhook the extra support and let it start, steer, and improve itself.</p>
+<p>Overnight and through Monday morning, that played out in public on <a href="https://github.com/jonmagic/maxxing/pull/1">maxxing PR #1</a>. By late morning <code>maxxing</code>’s TypeScript engine had crossed the threshold, dropping its temporary bootstrap driver and adding its own watch loop, planner, retries, native dashboard, workspace file tools, culprit rollback, process-group watchdogs, verified remote Git sync, and issue intake. It proved native landings on itself and opened real pull requests against two other public sites, <a href="https://github.com/jonmagic/thisistheway.to/pull/2">thisistheway.to</a> and <a href="https://github.com/agentconfig/agentconfig.org/pull/44">agentconfig.org</a>.</p>
+<p>Next I plan to run <code>maxxing</code> itself on a follow-up branch and pull request to port what TypeScript proved over to the other four languages, while keeping an eye on smaller remaining edges like multiplayer coordination and sibling rebuilds. Watching the open-source engine unhook its own start cart in public made the whole week feel concrete.</p>
+<h2 id="but-why-even-bother%3F" tabindex="-1"><a class="heading-anchor" href="#but-why-even-bother%3F" aria-hidden="true">#</a> But why even bother?</h2>
+<p>I can’t actually use a continuous engine like this to ship production software at work yet. Everything headed to production requires human review, and PR reviews and approvals are already the worst bottleneck we have. A couple of colleagues pushed back on that exact point this morning, noting that most day-to-day changes take fifteen minutes to code while coordination, approvals, feature flags, and watching metrics take the rest, so running an engine without better validation just spams teammates with pull requests. Right now an engine earns its keep on multi-day or multi-week work you can verify without a human reading every line, like building a storage engine, running a migration, or auditing provider docs on <a href="https://agentconfig.org">agentconfig.org</a>, while fifteen-minute production tickets still belong in interactive <a href="https://thisistheway.to/ai">AI-assisted engineering</a>.</p>
+<p>Further out, once we pair continuous engines with automated production validation, gradual feature-flag rollouts, live telemetry, and automatic rollback, even those fifteen-minute tasks become just another goal lobbed into the top of the funnel. The engine weighs them against everything else in flight, runs experiments, stages safe rollouts behind a flag, and rolls itself back if metrics move the wrong way. Building the engine and building automated validation are two halves of the same machine.</p>
+<p>Even before that arrives, I spent a month learning how to build engines because the split of work is already shifting. Agents are getting steadily better at grinding through bounded implementations and checks, while people are much better at deciding which business problem is worth solving, talking to the humans affected by it, weighing risk, and raising what a team can take on. Over the past year and a half I’ve written about keeping that shift human in <a href="/posts/designing-collaborations-not-just-automations/">Designing Collaborations, Not Just Automations</a>, <a href="/posts/the-work-can-look-done-before-the-thinking-is-done/">The Work Can Look Done Before the Thinking Is Done</a>, and <a href="/posts/surviving-the-ai-squeeze/">Surviving the AI Squeeze</a>, moving human energy toward judgment and harder problems instead of stressful cleanup behind fast tools.</p>
+<p>Next at work, I want to figure out what we should actually measure so everyone from decision makers to individual contributors has the breathing room to build real verification and trust before bringing engines into the loop. I’m not doing that in a vacuum either, since people much smarter than me at work are building similar engines right now, and I want to keep learning from them while sharing back the scars from my own month. There is still plenty of boring systems work ahead too, like stronger sandboxing and better ambitions, and if you want to follow along the guide is at <a href="https://thisistheway.to/engine">thisistheway.to/engine</a> and the open-source engine is at <a href="https://github.com/jonmagic/maxxing"><code>jonmagic/maxxing</code></a>.</p>
+
+      
+
+
+
+      
+<section class="further-thinking" aria-labelledby="further-thinking-heading">
+  <h2 id="further-thinking-heading" class="further-thinking-heading">Further thinking</h2>
+  <ul class="further-thinking-list">
+    <li class="further-thinking-item">
+      <div class="further-thinking-meta"><time datetime="2026-11-28">2026-11-28</time> · Python Cryptographic Authority (PyCA)</div>
+      <a class="further-thinking-title"
+         href="https://verified-garbage.dev/posts/announcing-verified-garbage/"
+         target="_blank"
+         rel="noopener"
+         data-plausible-event-name="outbound-cta"
+         data-plausible-event-target="further-thinking-announcing-verified-garbage-an-experimental-formally-verified-cryptography-library">Announcing Verified Garbage: An experimental formally verified cryptography library</a>
+      <p class="further-thinking-note">A textbook example of when a continuous engine actually earns its keep. Humans hand-review the Lean specs for the cryptographic algorithms and CPU instruction sets as the trusted computing base, and then agents can aggressively optimize assembly underneath across six architectures while Lean proves correctness and constant-time execution. It also points to one way past the PR-review bottleneck, moving human review up from line-by-line implementation diffs to the specs and invariants underneath.</p>
+    </li>
+  </ul>
+</section>
+      
+      
+      <aside class="post-cta" aria-labelledby="post-cta-heading">
+  <h2 id="post-cta-heading" class="post-cta-heading">Thanks for reading</h2>
+  <ul class="post-cta-actions">
+    <li><a href="https://news.ycombinator.com/submitlink?u=https://jonmagic.com/posts/the-engine-runs-now-what/&t=The Engine Runs. Now What?" rel="noopener noreferrer" target="_blank" data-plausible-event-name="outbound-cta" data-plausible-event-target="hn-submit">Share on Hacker News</a></li>
+    <li><a href="https://github.com/jonmagic/jonmagic.com/discussions" data-plausible-event-name="outbound-cta" data-plausible-event-target="site-discussions">Start a discussion</a></li>
+    <li><a href="/posts/" data-plausible-event-name="internal-cta" data-plausible-event-target="cta-to-posts">More writing</a></li>
+    <li><a href="/projects/" data-plausible-event-name="internal-cta" data-plausible-event-target="cta-to-projects">Projects</a></li>
+    <li><a href="https://github.com/jonmagic" data-plausible-event-name="outbound-cta" data-plausible-event-target="github-jonmagic">Follow on GitHub</a></li>
+  </ul><a class="post-merch-cta"
+     href="/merch/"
+     aria-label="Browse jonmagic.com merch"
+     data-plausible-event-name="internal-cta"
+     data-plausible-event-target="post-merch-shop">
+    <span class="post-merch-copy">
+      <strong>Browse current merch designs</strong>
+      <span>Browse the merch shop →</span>
+    </span>
+  </a></aside>
+
+      
+    </main>
+  </div>
+  
+  <div class="page">
+    <footer>
+  <p class="footer-line">
+    © Jonathan Hoyt <span id="year"></span> — built with ❤️ and an LLM in a loop
+  </p>
+</footer>
+
+  </div>
+  <script src="/js/site.js"></script>
+</body>
+</html>
