@@ -9,6 +9,13 @@ description: >-
 featured: 1
 new: true
 accent: red
+further_thinking:
+  - date: 2026-11-28
+    title: "Announcing Verified Garbage: An experimental formally verified cryptography library"
+    url: https://verified-garbage.dev/posts/announcing-verified-garbage/
+    author: Python Cryptographic Authority (PyCA)
+    note: >-
+      A textbook example of when a continuous engine actually earns its keep. Humans hand-review the Lean specs for the cryptographic algorithms and CPU instruction sets as the trusted computing base, and then agents can aggressively optimize assembly underneath across six architectures while Lean proves correctness and constant-time execution. It also points to one way past the PR-review bottleneck, moving human review up from line-by-line implementation diffs to the specs and invariants underneath.
 ---
 
 I went on a couple of long walks over the weekend talking through everything that happened over the past seven days, partly to clear my head and partly because I wanted to figure out if I was fooling myself.
@@ -118,7 +125,9 @@ Watching `maxxing` go through that taught me something I hadn't spelled out well
 
 This reminded me of the story I read about [how they start an SR-71](https://www.thesr71blackbird.com/History/CIA/starting-the-sr-71-blackbirds-j58-engines-ag330-start-cart), rolling out a start cart with two V8 engines to deliver the massive torque needed just to get the jet turbine spinning. Unlike the SR-71, once one of these engines crosses the minimum threshold and stops needing constant interventions, you can unhook the extra support and let it start, steer, and improve itself.
 
-Overnight and into Monday morning, that played out in public on [maxxing PR #1](https://github.com/jonmagic/maxxing/pull/1). By morning `maxxing`'s TypeScript engine had crossed that local threshold, adding its own watch loop, scheduler, planner, diagnostic retries, sandboxed offline checks, and native dashboard, dropping its temporary bootstrap driver, proving it could land changes on itself, and opening real pull requests against two other public sites, [thisistheway.to](https://github.com/jonmagic/thisistheway.to/pull/2) and [agentconfig.org](https://github.com/agentconfig/agentconfig.org/pull/44). It is still not equivalent to the engine I built at work, since it still asks models for tool-free file edits instead of running tool-using coding agents and still lacks culprit rollback, livelock watchdogs, remote Git sync, and ports to the other four languages, but watching it unhook its own start cart in public made the whole week feel concrete.
+Overnight and through Monday morning, that played out in public on [maxxing PR #1](https://github.com/jonmagic/maxxing/pull/1). By late morning `maxxing`'s TypeScript engine had crossed the threshold, dropping its temporary bootstrap driver and adding its own watch loop, planner, retries, native dashboard, workspace file tools, culprit rollback, process-group watchdogs, verified remote Git sync, and issue intake. It proved native landings on itself and opened real pull requests against two other public sites, [thisistheway.to](https://github.com/jonmagic/thisistheway.to/pull/2) and [agentconfig.org](https://github.com/agentconfig/agentconfig.org/pull/44).
+
+Next I plan to run `maxxing` itself on a follow-up branch and pull request to port what TypeScript proved over to the other four languages, while keeping an eye on smaller remaining edges like multiplayer coordination and sibling rebuilds. Watching the open-source engine unhook its own start cart in public made the whole week feel concrete.
 
 ## But why even bother?
 
@@ -127,5 +136,7 @@ I can't actually use a continuous engine like this to ship production software a
 Still, I spent a month building one because I think the split of work is already shifting. Agents are getting steadily better at grinding through bounded implementations, tests, and mechanical follow-through, while people are still much better at figuring out which business problem is actually worth solving, talking to the humans affected by it, weighing risk, and raising our ambition for what a team can take on. Over the past year and a half I've written a lot about trying to keep this transition human in posts like [Designing Collaborations, Not Just Automations](/posts/designing-collaborations-not-just-automations/), [The Work Can Look Done Before the Thinking Is Done](/posts/the-work-can-look-done-before-the-thinking-is-done/), and [Surviving the AI Squeeze](/posts/surviving-the-ai-squeeze/). For me, the goal is moving human energy closer to judgment, craft, and harder problems instead of turning everyone's week into stressful cleanup behind fast tools.
 
 That also means I can't just drop an engine onto a team and expect folks to celebrate. Engineers already have deadlines staring at them, and nobody wants more generated diffs dumped into their inbox while the old review habits and incentives stay the same. Next, at my own job, I want to focus on figuring out what we actually need to measure and building an honest, evidence-backed case so everyone from decision makers to individual contributors has the breathing room to lean into [AI-assisted engineering](https://thisistheway.to/ai) first, build real verification and trust, and eventually bring continuous engines into the places where they genuinely earn their keep.
+
+I am definitely not figuring any of this out in a vacuum either. There are people much smarter than me at work building similar engines right now, and a big part of what I want to do next is keep learning from what they are seeing while sharing back the lessons and scars from my own month building these machines.
 
 There is still plenty of boring systems work ahead too, like real process sandboxing beyond local Git worktrees and learning how to write better ambitions. For now, if you want to poke at the machinery or follow along as it evolves, the guide lives at [thisistheway.to/engine](https://thisistheway.to/engine) and you can watch [`jonmagic/maxxing`](https://github.com/jonmagic/maxxing) work through the guide updates in the open.
