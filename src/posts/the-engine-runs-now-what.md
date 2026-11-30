@@ -1,6 +1,6 @@
 ---
 title: The Engine Runs. Now What?
-date: 2026-11-29
+date: 2026-11-30
 avatar: /images/posts/the-engine-runs-now-what/social.webp
 tags:
   - post
@@ -11,7 +11,7 @@ new: true
 accent: red
 ---
 
-I went on a couple of long walks this weekend talking through everything that happened over the past seven days, partly to clear my head and partly because I wanted to figure out if I was fooling myself.
+I went on a couple of long walks over the weekend talking through everything that happened over the past seven days, partly to clear my head and partly because I wanted to figure out if I was fooling myself.
 
 Last Monday I published [Building a Continuous Software Engine the Hard Way](/posts/building-a-continuous-software-engine-the-hard-way/) when the engine I built at work wasn't even 24 hours old. Back then the whole bar was just whether it would stay upright another night without me babysitting it, or if I'd wake up to another mess and have to start over yet again.
 
@@ -36,7 +36,7 @@ I can't talk about the business problem the fourth project solves, only that it'
 
 The bigger project needed KQL window math the streaming library didn't have yet, like overlapping hopping windows filtered by distinct-count ratios, rounded shares, and mean durations. So those requirements went straight down into the streaming library.
 
-At the same time, the streaming library swapped out SQLite for the custom embedded storage engine as its working-state backend, and that blew up assumptions synthetic benchmarks had never touched. Overnight the storage engine stopped chasing abstract RocksDB numbers and started fixing real caller pain, like compacting scratch space from 98 MB down to 9.5 MB and making flushes and compactions cleanly retryable if a disk ever fills up (`ENOSPC`).
+At the same time, the streaming library swapped out SQLite for the custom embedded storage engine as its working-state backend, and that blew up assumptions synthetic benchmarks had never touched. Overnight the storage engine stopped chasing abstract RocksDB numbers and started fixing real caller pain, like compacting scratch space from 98 MB down to 9.5 MB and making flushes and compactions cleanly retryable when the storage engine disk runs out of space.
 
 Then having sibling repos depend on each other's compiled builds broke assumptions in the engine I built at work. When an upstream library landed a commit, downstream repos needed fresh builds without picking up uncommitted local edits or a broken checkout. So over the last two days the engine had to build automatic sibling rebuilds, stale-build warnings on its own dashboard, and fail-closed fleet rollouts that stop advancing if you pause or drain a checkout.
 
@@ -53,7 +53,7 @@ If you want to know whether a continuous engine has real standards or is just ru
   </picture>
 </figure>
 
-Early in the week, seeing nearly a third of attempts bounce off independent review made me wonder if my prompts were too loose. By day five I realized those rejections are the whole reason I can close my laptop, go for a walk, and not dread what I'm going to find when I get back.
+Early in the week, seeing nearly a third of attempts bounce off independent review made me wonder if my prompts were too loose. By day five I realized those rejections are the whole reason I can close my laptop, go for a walk, and not dread what I'm going to find when I get back. I went back and audited those rejections too, just to make sure the engine wasn't mostly tripping over its own formatting rules, and roughly three out of four turned out to be real bugs, broken contracts, or builders trying to weaken tests rather than style nits.
 
 And the whole setup got steadier as the guardrails tightened. First-try completions jumped sharply in the second half of the week, and when the fourth repo spun up on Friday night with all of those rules already in place, nine out of ten tasks passed checks and fresh review on the very first try.
 
@@ -78,7 +78,7 @@ I know plenty of tired engineers (myself included at 11 PM) who would be tempted
 
 ## Watching for the bloat I burned down last week
 
-After throwing away a 27,000-line harness last weekend, my biggest worry all week was that the replacement would quietly bloat right back into a ball of mud I couldn't hold in my head.
+After throwing away a 27,000-line harness a week ago, my biggest worry all week was that the replacement would quietly bloat right back into a ball of mud I couldn't hold in my head.
 
 So every couple of days I checked two things, whether real capabilities were actually adding up across the repos and whether the engine itself was staying small enough to read.
 
@@ -89,13 +89,13 @@ So every couple of days I checked two things, whether real capabilities were act
   </picture>
 </figure>
 
-Even after a full week of self-hosting, the engine is still half the size of the harness I threw away last weekend, still down to one runtime dependency, and its biggest source file sits right at 450 lines because the lint gate refuses anything longer. One night a dashboard file crept up against that cap and the engine split it into smaller modules on its own before landing the feature.
+Even after a full week of self-hosting, the engine is still half the size of the harness I threw away a week ago, still down to one runtime dependency, and its biggest source file sits right at 450 lines because the lint gate refuses anything longer. One night a dashboard file crept up against that cap and the engine split it into smaller modules on its own before landing the feature.
 
 ## Turning my own guide loose on maxxing
 
 The frustrating thing about everything I just talked through is that it all lives in private work repos. At some point "trust me, the private repos are doing cool stuff" only goes so far.
 
-So this weekend I spun up [`jonmagic/maxxing`](https://github.com/jonmagic/maxxing) as an open-source sibling I could actually point people to, and to find out if the [Build a Continuous Software Engine](https://thisistheway.to/engine) guide I published on Monday and updated over the weekend was good enough for an agent to build one from scratch. I handed an agent [`thisistheway.to/engine/llms-full.txt`](https://thisistheway.to/engine/llms-full.txt) and gave it a multilingual ambition, starting in C# with OpenAI within an allowance and GitHub Copilot for overflow and independent review, then having each language bootstrap the next once it could build itself and hand off.
+So over the weekend I spun up [`jonmagic/maxxing`](https://github.com/jonmagic/maxxing) as an open-source sibling I could actually point people to, and to find out if the [Build a Continuous Software Engine](https://thisistheway.to/engine) guide I published last Monday and updated over the weekend was good enough for an agent to build one from scratch. I handed an agent [`thisistheway.to/engine/llms-full.txt`](https://thisistheway.to/engine/llms-full.txt) and gave it a multilingual ambition, starting in C# with OpenAI within an allowance and GitHub Copilot for overflow and independent review, then having each language bootstrap the next once it could build itself and hand off.
 
 <figure>
   <picture>
@@ -112,9 +112,13 @@ Then I compared `maxxing` side by side against the engine I built at work and sa
 
 When I looked back at [thisistheway.to/engine](https://thisistheway.to/engine) to see why, almost every missing piece was already mentioned somewhere, but the guide read like a conceptual reference with no build order and no clear definition of when handoff is actually done. So the agent treated "land one self-build" as ready to hand off and moved straight on to the next language.
 
-That gap turned out to be useful. I ran a panel of author and judge agents over both repos to fix the guide in [PR #1](https://github.com/jonmagic/thisistheway.to/pull/1), adding a concrete build order, handoff rules, tool-using worker recipes, and stricter fault proofs while keeping the overview readable for humans first. I couldn't just point `maxxing` at that [guide update](https://github.com/jonmagic/thisistheway.to/compare/jonmagic-engine-guide-author-a) and let it fix itself yet, because without a planner, tool-using workers, or real retry recovery it hasn't crossed the minimum threshold for self-improvement. So I'm using an agent to turn those missing pieces into explicit goals and having `maxxing`'s implementations round-robin through them until they can actually take over.
+That gap turned out to be useful. I ran a panel of author and judge agents over both repos to fix the guide in [PR #1](https://github.com/jonmagic/thisistheway.to/pull/1), adding a concrete build order, handoff rules, tool-using worker recipes, and stricter fault proofs while keeping the overview readable for humans first. I couldn't just point `maxxing` at that [guide update](https://github.com/jonmagic/thisistheway.to/compare/jonmagic-engine-guide-author-a) and let it fix itself yet, because without a planner, tool-using workers, or real retry recovery it hadn't crossed the minimum threshold for self-improvement. So on Sunday afternoon I used an agent to turn those missing pieces into explicit goals and started having `maxxing`'s implementations round-robin through them until they could actually take over.
 
-Firing up a new continuous software engine is a lot like firing up an SR-71 because it takes a lot of extra support. Unlike the SR-71, you eventually get it improving itself in a good way, and you stop having to babysit it.
+Watching `maxxing` go through that taught me something I hadn't spelled out well enough in the guide. You don't just flip a switch and get an autonomous engine. At the start you use your favorite coding agent, like Copilot, Claude, or Codex, working against the guide to build the first small kernel, wire up the gates, fix whatever wedges, and turn missing pieces into concrete goals. Those agents are the scaffolding that gets things moving, and you stay close enough to intervene while the early bugs shake out.
+
+This reminded me of the story I read about [how they start an SR-71](https://www.thesr71blackbird.com/History/CIA/starting-the-sr-71-blackbirds-j58-engines-ag330-start-cart), rolling out a start cart with two V8 engines to deliver the massive torque needed just to get the jet turbine spinning. Unlike the SR-71, once one of these engines crosses the minimum threshold and stops needing constant interventions, you can unhook the extra support and let it start, steer, and improve itself.
+
+Overnight and into Monday morning, that played out in public on [maxxing PR #1](https://github.com/jonmagic/maxxing/pull/1). By morning `maxxing`'s TypeScript engine had crossed that local threshold, adding its own watch loop, scheduler, planner, diagnostic retries, sandboxed offline checks, and native dashboard, dropping its temporary bootstrap driver, proving it could land changes on itself, and opening real pull requests against two other public sites, [thisistheway.to](https://github.com/jonmagic/thisistheway.to/pull/2) and [agentconfig.org](https://github.com/agentconfig/agentconfig.org/pull/44). It is still not equivalent to the engine I built at work, since it still asks models for tool-free file edits instead of running tool-using coding agents and still lacks culprit rollback, livelock watchdogs, remote Git sync, and ports to the other four languages, but watching it unhook its own start cart in public made the whole week feel concrete.
 
 ## But why even bother?
 
