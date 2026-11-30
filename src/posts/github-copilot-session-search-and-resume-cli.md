@@ -5,7 +5,7 @@ tags:
   - post
 description: >-
   Copilot now has built-in session search and resume. The original CLI and a current look at the local session data under ~/.copilot/ are preserved here.
-featured: 3
+featured: 4
 accent: amber
 popular: true
 eyebrow: "TOOL · 2026"
