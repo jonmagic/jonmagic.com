@@ -114,6 +114,8 @@ When I looked back at [thisistheway.to/engine](https://thisistheway.to/engine) t
 
 That gap turned out to be useful. I ran a panel of author and judge agents over both repos to fix the guide in [PR #1](https://github.com/jonmagic/thisistheway.to/pull/1), adding a concrete build order, handoff rules, tool-using worker recipes, and stricter fault proofs while keeping the overview readable for humans first. I couldn't just point `maxxing` at that [guide update](https://github.com/jonmagic/thisistheway.to/compare/jonmagic-engine-guide-author-a) and let it fix itself yet, because without a planner, tool-using workers, or real retry recovery it hasn't crossed the minimum threshold for self-improvement. So I'm using an agent to turn those missing pieces into explicit goals and having `maxxing`'s implementations round-robin through them until they can actually take over.
 
+Firing up a new continuous software engine is a lot like firing up an SR-71: it takes a lot of extra support. Unlike the SR-71, you eventually get it improving itself in a good way, and you stop having to babysit it.
+
 ## But why even bother?
 
 I can't actually use a continuous engine like this to ship production software at work yet. Everything headed to production requires human review, and PR reviews and approvals are already the worst bottleneck we have. Pointing an overnight engine at a team that is already buried in review queues would just pile more work onto people's plates.
