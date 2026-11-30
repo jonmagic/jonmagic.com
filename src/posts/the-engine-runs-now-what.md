@@ -108,7 +108,7 @@ It built a clean C# kernel with isolated verification, independent review, healt
 
 For a few minutes I thought the guide had worked.
 
-Then I compared `maxxing` side by side against the engine I built at work and saw what I had missed. It had moved on to the next language before finishing everything the first engine actually needed, and carried that same gap down the chain. Even with five languages in progress, `maxxing` had only built maybe 25% to 30% of what makes the real engine run overnight. It built a bounded sequential queue that stopped on the first failure and asked models for raw file edits instead of running tool-using coding agents. No continuous loop, no ambition planner, no watchdogs, no retry ladder, no culprit rollback, and no dashboard.
+Then I compared `maxxing` side by side against the engine I built at work and saw what I had missed. It had moved on to the next language before finishing everything the first engine actually needed, and carried that same gap down the chain. Even with five languages in progress, `maxxing` had only built maybe 25% to 30% of what makes the real engine run overnight. It built a bounded sequential queue that stopped on the first failure and asked models for raw file edits instead of running tool-using coding agents. No continuous loop, no ambition planner, no watchdogs, no retry ladder, and no culprit rollback.
 
 When I looked back at [thisistheway.to/engine](https://thisistheway.to/engine) to see why, almost every missing piece was already mentioned somewhere, but the guide read like a conceptual reference with no build order and no clear definition of when handoff is actually done. So the agent treated "land one self-build" as ready to hand off and moved straight on to the next language.
 
