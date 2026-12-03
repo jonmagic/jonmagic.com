@@ -1,0 +1,32 @@
+{%- set postUrl = "/posts/fifteen-years-at-github/" -%}
+{%- set canonical = metadata.url + postUrl -%}
+{%- set target = postUrl + "?utm_source=" + socialSource + "&utm_medium=social" -%}
+{%- set title = "Fifteen Years at GitHub" -%}
+{%- set description = "What I've learned from the people I've worked with at GitHub, and how those lessons help me work with AI." -%}
+{%- set image = metadata.url + "/images/posts/fifteen-years-at-github/social.webp" -%}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, follow">
+    <meta http-equiv="refresh" content="0; url={{ target | escape }}">
+    <link rel="canonical" href="{{ canonical }}">
+    <title>{{ title }}</title>
+    <meta name="description" content="{{ description }}">
+    <meta property="og:title" content="{{ title }}">
+    <meta property="og:description" content="{{ description }}">
+    <meta property="og:url" content="{{ canonical }}">
+    <meta property="og:image" content="{{ image }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ title }}">
+    <meta name="twitter:description" content="{{ description }}">
+    <meta name="twitter:image" content="{{ image }}">
+    <script>
+      window.location.replace('{{ target | safe }}');
+    </script>
+  </head>
+  <body>
+    <p>Redirecting to <a href="{{ target | escape }}">{{ title }}</a>.</p>
+  </body>
+</html>
