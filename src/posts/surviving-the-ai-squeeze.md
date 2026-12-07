@@ -5,7 +5,6 @@ tags:
   - post
 description: >-
   An email from a friend outside tech forced me to rethink how I talk about AI and work. Three ways the next few years could go, and practical moves for any career.
-featured: 4
 popular: true
 accent: blue
 further_thinking:

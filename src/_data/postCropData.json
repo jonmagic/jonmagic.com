@@ -491,6 +491,12 @@
     "xPercent": 5,
     "yPercent": 35
   },
+  "i-spend-half-my-time-exploring-now": {
+    "x": 33,
+    "y": 17,
+    "xPercent": 41.25,
+    "yPercent": 85
+  },
   "i-bought-one": {
     "x": 1,
     "y": 9,

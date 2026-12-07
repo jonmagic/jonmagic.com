@@ -5,8 +5,7 @@ tags: [post]
 description: What I've learned from the people I've worked with at GitHub, and how those lessons help me work with AI.
 accent: violet
 avatar: /images/posts/fifteen-years-at-github/social.webp
-featured: 1
-new: true
+featured: 2
 ---
 
 There are a lot of people I've considered mentors over the past fifteen years, whether they knew it or not.
