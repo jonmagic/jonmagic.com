@@ -22,7 +22,7 @@ My first look at my GitHub profile almost fooled me. Total commits jumped from a
 
 Most of that is noise. Several thousand of those commits are automated note backups, and several thousand more came from autonomous coding-agent loops I've been experimenting with over the last couple of months. Commit counts are way too easy to inflate when agents are running, so I threw them out.
 
-Instead, I filtered down to work that had to survive tests, code review, and other humans. I looked at merged pull requests in work repositories, how substantial those changes were, how many pull requests I reviewed for teammates, how many distinct people I worked with, how much I wrote publicly and internally, and how much time went into teaching and enabling others.
+Instead, I filtered down to work that had to survive tests, code review, and other humans. I looked at merged pull requests in work repositories, how big those changes were, how many pull requests I reviewed for teammates, how many distinct people I worked with, how much I wrote publicly and internally, and how much time went into teaching and enabling others.
 
 ## What four years of work actually look like
 
@@ -39,9 +39,9 @@ The biggest difference is between the first half of 2026 and the second half.
 
 From 2023 through 2025, my pace on merged work pull requests barely moved, sitting right around 22 to 24 a month. In the first half of 2026, while I was pouring time into agent workflows, shared skills, training, and experiments, I stayed right on that baseline at 22 a month, even with a couple of weeks of vacation, a family trip, and an offsite in March and April.
 
-Then in July, those investments started compounding. Over the last five months, merged work PRs jumped to 54 a month, more in the second half of this year than in any full year from 2023 through 2025.
+Then in July, I started seeing what looked like those investments compounding. Over the last five months, merged work PRs jumped to 54 a month, more in the second half of this year than in any full year from 2023 through 2025.
 
-Those changes got more substantial too. Median work PR size climbed from about 30 lines changed in 2023 and 2024 to 95 in 2025 and 190 in 2026, with more than twice as many changes over 500 lines as last year.
+Those changes got bigger too. Median work PR size climbed from about 30 lines changed in 2023 and 2024 to 95 in 2025 and 190 in 2026, with more than twice as many changes over 500 lines as last year. Bigger PRs aren't necessarily better PRs, and neither the size nor the number of PRs I've merged tells me how much value we've delivered.
 
 I was worried that spending half my time exploring would pull me off into my own corner away from teammates, so I looked at collaboration next. The opposite happened. Work pull requests I reviewed for others climbed from roughly 32 a month in prior years to 62 a month in the second half of 2026, and the number of distinct teammates whose code I reviewed rose from 42 in 2023 and 56 in 2025 to 85 so far this year.
 
@@ -49,7 +49,13 @@ My meeting breadth grew the same way. Looking only at the period after I started
 
 I can't pretend exploration explains all of this on its own. Frontier models and coding agents got much better across 2025 and 2026, and I can't cleanly separate how much of the second-half jump came from stronger tools versus how I spent my time. Moving into a Principal Engineer role in late 2024 also explains part of the jump in internal writeups and cross-team reach between 2024 and 2025, though my role stayed the same between 2025 and 2026 when the biggest change happened.
 
-I also don't keep a stopwatch proving a 50/50 split every week, and real production work is always a team effort with people building, reviewing, and operating things together. Even with those caveats, the fear that spending half my time exploring would shrink my real contribution didn't happen.
+I also don't keep a stopwatch proving a 50/50 split every week, and real production work is always a team effort with people building, reviewing, and operating things together. Even with those caveats, I'm not seeing the drop in delivery and collaboration I was worried about. The numbers also miss how much of the work I'm doing now I wouldn't have known how to do a year ago.
+
+## The code I threw away
+
+A lot of what I've learned this year came from code that never shipped. In [Building a Continuous Software Engine the Hard Way](/posts/building-a-continuous-software-engine-the-hard-way/), I wrote about throwing away a 27,000-line harness. I don't think I could have built the simpler version that came next if I hadn't built that first one and lived with it long enough to see what was getting in my way. Sometimes going down a path just shows you why you need to turn around, and you still walk into the next attempt knowing way more than you did on the first one.
+
+A week later, it took eight tries to get a custom storage backend through independent review. The eighth version came out [11x faster than SQLite on that working-state benchmark](/posts/the-engine-runs-now-what/), and the seven attempts that bounced caught real leaks and missing contracts before anything touched main. None of that learning shows up if all I count is the PR that landed.
 
 ## Expanding my reach through writing and training
 
@@ -61,7 +67,7 @@ A lot of what I built during exploration time turned into public resources or to
 
 Scratching other itches led to a [session search CLI for Copilot](/posts/github-copilot-session-search-and-resume-cli/) and an open-source continuous software engine experiment in [maxxing](https://github.com/jonmagic/maxxing). I couldn't have put any of those on a quarterly plan, and almost every one of them fed straight back into how I work.
 
-The same thing happened inside work. My internal long-form technical writeups went from four or five a year in 2023 and 2024 to 20 in 2025 and 23 so far this year. A much bigger chunk of my calendar went into training and enablement, running recurring engineering mobs, leading an AI track for managers at an offsite, putting together hands-on training material for PMs and TPMs, hosting office hours, and helping seed a shared library of reusable agent skills for my org.
+Inside work, my writing and training grew the same way. My internal long-form technical writeups went from four or five a year in 2023 and 2024 to 20 in 2025 and 23 so far this year. A much bigger chunk of my calendar went into training and enablement, running recurring engineering mobs, leading an AI track for managers at an offsite, putting together hands-on training material for PMs and TPMs, hosting office hours, and helping seed a shared library of reusable agent skills for my org.
 
 Watching teammates pick those workflows up has been my favorite part of the year. That shared skill library has grown to nearly 40 skills authored and adopted across teams, with teammates building their own diagnostic and workflow skills and even presenting those techniques at industry conferences. Helping one teammate go from skeptical about agents to building a reusable workflow for their whole team pays back way more than another solo feature I could have typed myself.
 
@@ -73,12 +79,16 @@ With AI and agentic engineering moving this fast, familiarity from a distance fa
 
 A little over a week ago I handed an agent [a guide I had written](https://thisistheway.to/engine) and watched it build maybe a quarter of what I thought I had taught it, which I wrote about in [The Engine Runs. Now What?](/posts/the-engine-runs-now-what/). Living through that kind of failure firsthand is what makes coaching and training useful. When I sit down with a team or run a mob session, I can show real scars, real guardrails, and real examples of what actually holds up, and that makes it much easier to encourage people to expand their own AI ambitions without feeling like I'm selling them hype.
 
+The models are going to keep getting better whether I spend time exploring or not. Spending time with them is how I figure out what we can actually do differently now, and turning what I learn into workflows, skills, and training is how the people I work with get to benefit from it too.
+
 ## Making room for exploration during the workday
 
 I know I'm fortunate to be in a role with the autonomy to work this way, and I also know I genuinely love tinkering with this stuff on weekends and evenings. Most people have full lives outside of software, and they shouldn't have to burn their spare time just to keep up with how fast engineering is changing.
 
 If teams want the kind of compounding payback I've been seeing this year, exploration has to count as real engineering work during the workday. It doesn't need to start at half of everyone's week. Giving engineers a few protected hours to investigate a recurring pain point, build a small prototype, or test a new agent workflow with a teammate is a much better starting point, and then we can actually look at the evidence over a few months to see what changes in delivery, collaboration, and shared capability.
 
-I used to worry that spending half my time exploring meant falling behind on the real work. Looking at four years of evidence, it's been the biggest reason I've been able to do more, help more people, and push harder on what comes next.
+I wouldn't want to measure that time by how many prototypes people ship either. If someone spends an afternoon finding out why an approach won't work and shares what they learned, they just saved the rest of the team from burning their own afternoons on the same dead end.
+
+I used to worry that spending half my time exploring meant falling behind on the real work. Looking at four years of evidence, I'm doing more and working with more people, not less. I can't prove how much of that came from exploration alone, but when I look at what I can do now I can trace so much of it back to things I started tinkering with before I knew what they'd turn into.
 
 Spending more time out on the bleeding edge also leaves me with another question. When learning and building get this much cheaper, how many of the problems we decided weren't worth solving years ago deserve another look?
