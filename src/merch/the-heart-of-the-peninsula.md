@@ -8,5 +8,5 @@ colorways:
 order: 5
 hide_from_home: true
 permalink: false
-description: A hand-drawn map of San Mateo, California, with a heart right in the middle of the peninsula.
+description: An AI-generated illustration of San Mateo, California, with a heart right in the middle of the peninsula.
 ---
