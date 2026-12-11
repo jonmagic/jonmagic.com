@@ -55,7 +55,7 @@ I'm constantly thinking through how a system would operate under a different set
 
 ## Pulling on old threads
 
-I've never been afraid to pull on a thread. What I'm guilty of is pulling on the same thread enough times, getting the same answer, and eventually stopping because I didn't think the answer could change. I don't think that is true anymore.
+I've never been afraid to pull on a thread. What I'm guilty of is pulling on the same thread enough times, getting the same answer, and eventually stopping because I didn't think the answer could change. I don't think that is true anymore. I've spent years scaling my ambitions to the time and tools I had. Now I'm trying to figure out how much bigger they could be.
 
 Pick one thing that has annoyed you for years, write down what you think might be possible now, and run the smallest test you can against real data or real specs. If the test shows the old decision still holds today, share what got in the way so the team knows what would have to change before it's worth trying again. That works a lot better when teams treat this kind of testing as part of the job.
 
