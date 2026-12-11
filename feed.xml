@@ -4,12 +4,48 @@
   <subtitle>Writing from Jonathan Hoyt on shipping software with AI agents, building teams, and the occasional shirt.</subtitle>
   <link href="https://jonmagic.com/feed.xml" rel="self"/>
   <link href="https://jonmagic.com"/>
-  <updated>2026-12-07T00:00:00Z</updated>
+  <updated>2026-12-11T00:00:00Z</updated>
   <id>https://jonmagic.com/</id>
   <author>
     <name>Jonathan Hoyt</name>
     <email>jonmagic@gmail.com</email>
   </author>
+  
+  <entry>
+    <title>Ambition Is the New Frontier</title>
+    <link href="https://jonmagic.com/posts/ambition-is-the-new-frontier/"/>
+    <updated>2026-12-11T00:00:00Z</updated>
+    <id>https://jonmagic.com/posts/ambition-is-the-new-frontier/</id>
+    <content type="html">&lt;p&gt;A couple of weekends ago, I was out in the yard installing a slide on my daughter’s play structure when I decided to finally deal with my &lt;code&gt;Documents&lt;/code&gt; folder.&lt;/p&gt;
+&lt;p&gt;Over 25 years I’d collected nearly thirteen thousand files in &lt;code&gt;~/Documents&lt;/code&gt;, a mix of PDFs, scans, old spreadsheets, and random app folders synced to iCloud. Every couple of years I’d give up, dump everything into a dated archive folder, and start fresh, because sorting it by hand was never worth giving up my weekends.&lt;/p&gt;
+&lt;p&gt;While I worked on the slide, I opened ChatGPT conversation mode on my iPhone, &lt;a href=&quot;https://learn.chatgpt.com/docs/remote-connections&quot;&gt;connected remotely to my Mac&lt;/a&gt;, and started talking through how I wanted my files organized. It did all of the work right there while we were talking.&lt;/p&gt;
+&lt;figure class=&quot;prose-float prose-float--photo&quot;&gt;
+  &lt;img src=&quot;https://jonmagic.com/images/posts/ambition-is-the-new-frontier/slide.webp&quot; width=&quot;1024&quot; height=&quot;1361&quot; alt=&quot;A bright blue spiral tube slide newly attached to a wooden backyard play structure, with an extension ladder leaning against the platform&quot; loading=&quot;lazy&quot; /&gt;
+&lt;/figure&gt;
+&lt;p&gt;Two hours later, all 12,917 files were sorted into four main categories, with every duplicate checked by checksum before moving to Trash, and I was taking my first test ride down the slide. Nearly 2,000 scanned pages went through OCR, including a sideways scan that got rotated and indexed cleanly.&lt;/p&gt;
+&lt;p&gt;I went into that afternoon just wanting tidier folders, and by the end I had a local SQLite catalog indexing roughly 16,000 searchable pages and sections, plus a reusable skill so future agents know how to search and file new records without guessing.&lt;/p&gt;
+&lt;p&gt;It didn’t finish everything. Encrypted PDFs, two damaged files, and more than a hundred media files without transcripts went into a follow-up list so I could see what was still untouched.&lt;/p&gt;
+&lt;p&gt;That afternoon brought me right back to the question I left off with in &lt;a href=&quot;https://jonmagic.com/posts/i-spend-half-my-time-exploring-now/&quot;&gt;I Spend Half My Time Exploring Now&lt;/a&gt;. When learning and building get this much cheaper, how many of the problems we decided weren’t worth solving years ago deserve another look?&lt;/p&gt;
+&lt;h2 id=&quot;testing-old-constraints-on-real-systems&quot; tabindex=&quot;-1&quot;&gt;&lt;a class=&quot;heading-anchor&quot; href=&quot;https://jonmagic.com/posts/ambition-is-the-new-frontier/#testing-old-constraints-on-real-systems&quot; aria-hidden=&quot;true&quot;&gt;#&lt;/a&gt; Testing old constraints on real systems&lt;/h2&gt;
+&lt;p&gt;Over the last 15 years at GitHub, I’ve kept plenty of old systems, tools, and awkward workarounds around because replacing them felt too expensive and risky. Most of the time, that was the right call. When engineering hours are scarce, you learn to focus on the thing that will drive the most impact per minute of human attention.&lt;/p&gt;
+&lt;p&gt;Earlier this week I spent an evening reading &lt;a href=&quot;https://shopify.engineering/rust&quot;&gt;Shopify’s writeup on rewriting their Storefront Renderer in Rust&lt;/a&gt;. In 90 days, a small team replaced the Ruby renderer behind 20 years of Liquid themes, served 80 billion requests on Black Friday and roughly 350 billion across five days with zero incidents, cut CPU utilization by more than half, and dropped median server response time by 48%.&lt;/p&gt;
+&lt;p&gt;They only took the rewrite on after months of Ruby tuning hit a wall, and their first attempt using a 40-minute deploy-and-replay loop was way too slow. So they built a local spec runner from existing integration tests and production diffs that checked responses and side effects in under a second. From there, agents worked through more than 34,000 specs behind automated review while engineers strengthened the guardrails, ran over a billion live comparisons against Ruby, and shifted traffic gradually behind routing rules they could undo without a deploy.&lt;/p&gt;
+&lt;p&gt;Shopify had to build a machine to drive toward a goal, and building my own continuous engine in &lt;a href=&quot;https://jonmagic.com/posts/the-engine-runs-now-what/&quot;&gt;The Engine Runs. Now What?&lt;/a&gt; is what changed what I even consider attempting. Now I use it everywhere. At work lately, I pointed it at building a deterministic simulator to replay policy ideas against a year of historical traffic so we could see where a change broke down before debating it in meetings or risking live users.&lt;/p&gt;
+&lt;p&gt;Both work the same way. You start with a belief, build a loop that can test it against real data or real behavior, and see if the old assumptions still hold up.&lt;/p&gt;
+&lt;h2 id=&quot;cheaper-code-still-needs-real-pushback&quot; tabindex=&quot;-1&quot;&gt;&lt;a class=&quot;heading-anchor&quot; href=&quot;https://jonmagic.com/posts/ambition-is-the-new-frontier/#cheaper-code-still-needs-real-pushback&quot; aria-hidden=&quot;true&quot;&gt;#&lt;/a&gt; Cheaper code still needs real pushback&lt;/h2&gt;
+&lt;p&gt;For most of my career I’ve been firmly against “not invented here” thinking, reaching for existing libraries and tools instead of rolling my own. Lately I’ve been questioning almost every assumption I had about that. When writing focused code gets this cheap, living with an awkward workaround or pulling in a giant dependency for one small job stops making automatic sense.&lt;/p&gt;
+&lt;p&gt;Colleagues have pushed back on that instinct, and they make good points. One teammate reminded me that open source has never been only code. When you adopt a mature library or system, you also get shared testing, shared observability, and shared security response. If you clean-room something privately to escape friction or dependency churn, you can end up trading visible upstream patches for silent bugs you now own alone, along with the long tail of operating and maintaining it.&lt;/p&gt;
+&lt;p&gt;I’m constantly thinking through how a system would operate under a different set of circumstances, and now that it’s so much cheaper, I can actually test it instead of guessing. Half the time, talking through a problem or running a small test shows me a simpler answer or a good reason to leave the existing system alone.&lt;/p&gt;
+&lt;h2 id=&quot;pulling-on-old-threads&quot; tabindex=&quot;-1&quot;&gt;&lt;a class=&quot;heading-anchor&quot; href=&quot;https://jonmagic.com/posts/ambition-is-the-new-frontier/#pulling-on-old-threads&quot; aria-hidden=&quot;true&quot;&gt;#&lt;/a&gt; Pulling on old threads&lt;/h2&gt;
+&lt;p&gt;I’ve never been afraid to pull on a thread. What I’m guilty of is pulling on the same thread enough times, getting the same answer, and eventually stopping because I didn’t think the answer could change. I don’t think that is true anymore.&lt;/p&gt;
+&lt;p&gt;Pick one thing that has annoyed you for years, write down what you think might be possible now, and run the smallest test you can against real data or real specs. If the test shows the old decision still holds today, share what got in the way so the team knows what would have to change before it’s worth trying again. That works a lot better when teams treat this kind of testing as part of the job.&lt;/p&gt;
+&lt;h2 id=&quot;what-deserves-our-attention%3F&quot; tabindex=&quot;-1&quot;&gt;&lt;a class=&quot;heading-anchor&quot; href=&quot;https://jonmagic.com/posts/ambition-is-the-new-frontier/#what-deserves-our-attention%3F&quot; aria-hidden=&quot;true&quot;&gt;#&lt;/a&gt; What deserves our attention?&lt;/h2&gt;
+&lt;p&gt;I spent much of the past year figuring out how to get agents to take on harder work, from organizing 25 years of personal files to running continuous engineering loops overnight.&lt;/p&gt;
+&lt;p&gt;Over the last two weeks, I’ve been spending more time deciding what to ask them to do in the first place. Where I’m seeing the biggest payoff is designing experiments and workflows where an agent loop can verify its own work against real checks, whether that’s a continuous engine or a simpler goal-driven loop.&lt;/p&gt;
+&lt;p&gt;Now that an agent can check its own work, the list of things we could attempt is growing much faster than the time we have to think them through.&lt;/p&gt;
+&lt;p&gt;So how do we make every minute of human attention count when almost anything looks buildable?&lt;/p&gt;
+</content>
+  </entry>
   
   <entry>
     <title>I Spend Half My Time Exploring Now</title>
@@ -122,7 +158,7 @@
 &lt;p&gt;If teams want the kind of compounding payback I’ve been seeing this year, exploration has to count as real engineering work during the workday. It doesn’t need to start at half of everyone’s week. Giving engineers a few protected hours to investigate a recurring pain point, build a small prototype, or test a new agent workflow with a teammate is a much better starting point, and then we can actually look at the evidence over a few months to see what changes in delivery, collaboration, and shared capability.&lt;/p&gt;
 &lt;p&gt;I wouldn’t want to measure that time by how many prototypes people ship either. If someone spends an afternoon finding out why an approach won’t work and shares what they learned, they just saved the rest of the team from burning their own afternoons on the same dead end.&lt;/p&gt;
 &lt;p&gt;I used to worry that spending half my time exploring meant falling behind on the real work. Looking at four years of evidence, I’m doing more and working with more people, not less. I can’t prove how much of that came from exploration alone, but when I look at what I can do now I can trace so much of it back to things I started tinkering with before I knew what they’d turn into.&lt;/p&gt;
-&lt;p&gt;Spending more time out on the bleeding edge also leaves me with another question. When learning and building get this much cheaper, how many of the problems we decided weren’t worth solving years ago deserve another look?&lt;/p&gt;
+&lt;p&gt;Spending more time out on the bleeding edge also leaves me with another question. When learning and building get this much cheaper, how many of the problems we decided weren’t worth solving years ago &lt;a href=&quot;https://jonmagic.com/posts/ambition-is-the-new-frontier/&quot;&gt;deserve another look&lt;/a&gt;?&lt;/p&gt;
 </content>
   </entry>
   
@@ -153,7 +189,7 @@
 &lt;p&gt;One of my favorite things about working at GitHub has been the seemingly never-ending stream of people I get to learn from, too many to name.&lt;/p&gt;
 &lt;p&gt;I also recognize how fortunate I am to be in a position where I’ve accumulated years of experience and relationships, and where I have the freedom to spend time exploring what’s possible.&lt;/p&gt;
 &lt;p&gt;I’ve been thinking a lot lately about how we could help more people have that experience, particularly those who are just getting started in their careers.&lt;/p&gt;
-&lt;p&gt;Over the next few weeks I’d like to write more about some of the things I’m learning, how my work is changing, and what I think we might be able to accomplish together if we get better at learning and experimenting.&lt;/p&gt;
+&lt;p&gt;Over the next few weeks I’d like to write more about some of the things I’m learning, &lt;a href=&quot;https://jonmagic.com/posts/i-spend-half-my-time-exploring-now/&quot;&gt;how my work is changing&lt;/a&gt;, and what I think we might be able to accomplish together if we get better at learning and experimenting.&lt;/p&gt;
 &lt;p&gt;Fifteen years in, I feel like I have more to learn than ever. And I’m having a lot of fun doing it.&lt;/p&gt;
 &lt;p&gt;Thank you to everyone who’s been part of that experience 🙏🏻&lt;/p&gt;
 &lt;figure class=&quot;prose-clear&quot;&gt;

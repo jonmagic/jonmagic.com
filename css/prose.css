@@ -202,6 +202,10 @@ p code, li code {
   margin: 0 auto 1rem;
 }
 
+.content .prose-float--photo {
+  width: min(18rem, 100%);
+}
+
 .content .prose-float img {
   margin: 0 auto 0.5rem;
   border-radius: 16px;
@@ -213,7 +217,8 @@ p code, li code {
   margin-top: 0;
 }
 
-.content .prose-clear {
+.content .prose-clear,
+.content .prose-float ~ h2 {
   clear: both;
 }
 
@@ -221,6 +226,19 @@ p code, li code {
   .content .prose-float {
     float: right;
     margin: 0 0 0.75rem 1.25rem;
+  }
+
+  .content .prose-float--photo {
+    float: none;
+    margin: 0 auto 1rem;
+  }
+}
+
+@media (min-width: 600px) {
+  .content .prose-float--photo {
+    float: right;
+    width: min(15rem, 42%);
+    margin: 0.25rem 0 0.75rem 1.5rem;
   }
 }
 
