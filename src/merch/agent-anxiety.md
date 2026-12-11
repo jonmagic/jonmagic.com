@@ -5,7 +5,8 @@ shirt_color: black
 product_url: "https://www.teepublic.com/t-shirt/93398509-agent-anxiety?store_id=4463011"
 colorways:
   - dark shirts
-order: 1
+order: 6
+hide_from_home: true
 permalink: false
 description: A shirt for anyone running two, three, four, or however many agents at once and wondering why it is suddenly hard to walk away.
 ---
