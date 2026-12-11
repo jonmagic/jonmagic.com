@@ -6,7 +6,8 @@ tags:
   - post
 description: >-
   A week into running the continuous software engine I built at work across four repositories, how I am trying to tell real engineering from commit-count theater, and what comes next when human review is still the real bottleneck.
-featured: 3
+featured: 4
+popular: true
 accent: red
 further_thinking:
   - date: 2026-11-28

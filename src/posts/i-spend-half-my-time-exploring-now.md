@@ -4,8 +4,8 @@ date: 2026-12-07
 tags: [post]
 description: I checked four years of my own pull requests, reviews, writing, and training to see whether spending half my time exploring pays back or slows me down.
 accent: blue
-featured: 1
-new: true
+featured: 2
+popular: true
 ---
 
 Last week in [Fifteen Years at GitHub](/posts/fifteen-years-at-github/), I mentioned that I've been spending less time directly implementing software and more time learning, experimenting, and working with people. Looking at how my calendar actually shakes out these days, I spend roughly half my working time exploring.
@@ -91,4 +91,4 @@ I wouldn't want to measure that time by how many prototypes people ship either. 
 
 I used to worry that spending half my time exploring meant falling behind on the real work. Looking at four years of evidence, I'm doing more and working with more people, not less. I can't prove how much of that came from exploration alone, but when I look at what I can do now I can trace so much of it back to things I started tinkering with before I knew what they'd turn into.
 
-Spending more time out on the bleeding edge also leaves me with another question. When learning and building get this much cheaper, how many of the problems we decided weren't worth solving years ago deserve another look?
+Spending more time out on the bleeding edge also leaves me with another question. When learning and building get this much cheaper, how many of the problems we decided weren't worth solving years ago [deserve another look](/posts/ambition-is-the-new-frontier/)?

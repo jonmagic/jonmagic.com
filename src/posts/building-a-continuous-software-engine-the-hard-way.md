@@ -6,7 +6,6 @@ tags:
   - post
 description: >-
   I published Build a Continuous Software Engine after spending three weeks breaking continuous agent machines until one finally started working.
-featured: 4
 popular: true
 accent: green
 further_thinking:

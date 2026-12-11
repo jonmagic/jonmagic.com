@@ -761,6 +761,12 @@
     "xPercent": 6.25,
     "yPercent": 20
   },
+  "ambition-is-the-new-frontier": {
+    "x": 58,
+    "y": 15,
+    "xPercent": 72.5,
+    "yPercent": 75
+  },
   "adding-client-side-semantic-search-to-jonmagic-com": {
     "x": 56,
     "y": 7,

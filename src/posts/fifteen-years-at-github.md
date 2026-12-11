@@ -5,7 +5,8 @@ tags: [post]
 description: What I've learned from the people I've worked with at GitHub, and how those lessons help me work with AI.
 accent: violet
 avatar: /images/posts/fifteen-years-at-github/social.webp
-featured: 2
+featured: 3
+popular: true
 ---
 
 There are a lot of people I've considered mentors over the past fifteen years, whether they knew it or not.
@@ -49,7 +50,7 @@ I also recognize how fortunate I am to be in a position where I've accumulated y
 
 I've been thinking a lot lately about how we could help more people have that experience, particularly those who are just getting started in their careers.
 
-Over the next few weeks I'd like to write more about some of the things I'm learning, how my work is changing, and what I think we might be able to accomplish together if we get better at learning and experimenting.
+Over the next few weeks I'd like to write more about some of the things I'm learning, [how my work is changing](/posts/i-spend-half-my-time-exploring-now/), and what I think we might be able to accomplish together if we get better at learning and experimenting.
 
 Fifteen years in, I feel like I have more to learn than ever. And I'm having a lot of fun doing it.
 

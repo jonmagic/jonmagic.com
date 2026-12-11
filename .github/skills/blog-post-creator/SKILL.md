@@ -125,19 +125,19 @@ The homepage shows up to 4 featured posts. Publishing a post includes updating t
    - Search `src/posts/*.md` for files containing `featured:` in their frontmatter
    - Note each post's current `featured` value
 
-2. **Query Plausible before choosing non-new posts**
-   - Use `~/.copilot/skills/plausible-site-stats/scripts/plausible-stats top-pages --range 30d --limit 30`
-   - Use `~/.copilot/skills/plausible-site-stats/scripts/plausible-stats top-pages --range 90d --limit 30`
+2. **Query Plausible for all featured slots and badges**
+   - Query Plausible top pages for both 30-day and 90-day windows (`--range 30d --limit 30` and `--range 90d --limit 30`) using the configured `plausible-stats` helper
    - Do not print or store Plausible credentials
+   - Always run this check even when all 4 featured slots are filled by posts less than 2 weeks old, because non-latest featured posts still need data-backed `popular: true` checks
 
 3. **Give new posts top billing**
    - Posts less than 2 weeks old should appear first
    - The newest post should be `featured: 1` with `new: true`
-   - Other still-new posts follow in reverse-chronological order
+   - Other still-new posts follow in reverse-chronological order (without `new: true`)
 
-4. **Fill the remaining slots from data**
-   - Pick the strongest existing posts from Plausible, preferring posts that are strong in both 30-day and 90-day windows
-   - Add `popular: true` only when a post is data-backed as a high-traffic homepage choice
+4. **Fill any remaining slots and apply `popular: true` from data**
+   - If fewer than 4 slots are filled by <2-week-old posts, pick the strongest existing posts from Plausible, preferring posts that are strong in both 30-day and 90-day windows
+   - Check every non-latest featured post (including still-new <2-week-old posts in slots 2–4) against 30-day and 90-day Plausible top-page data, and set `popular: true` whenever its traffic meets the site's high-traffic bar
    - Remove `featured` from posts that fall out of the 4-slot set
 
 5. **Keep the homepage set exact**
@@ -145,7 +145,7 @@ The homepage shows up to 4 featured posts. Publishing a post includes updating t
    - The `featured` filter in `.eleventy.js` sorts ascending, so lower numbers appear first
    - Removing the `featured` field is the correct way to un-feature a post
    - Each featured post should use a different `accent` value so homepage cards are visually distinct
-   - Use `new: true` only for the latest less-than-2-week-old post, and use `popular: true` when a post is a data-backed high-traffic homepage choice
+   - Use `new: true` only for the latest less-than-2-week-old post, and use `popular: true` for any non-latest featured post (including still-new posts) whose 30-day/90-day Plausible traffic is data-backed
 
 ### Example selection
 

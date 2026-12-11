@@ -71,12 +71,13 @@ The homepage shows up to 4 featured posts, sorted by numeric `featured`.
 
 Publishing a post includes revisiting the homepage featured posts.
 
-1. Query Plausible top pages for `jonmagic.com` with 30-day and 90-day ranges.
-2. Give top billing to posts less than 2 weeks old. The newest post should be `featured: 1` with `new: true`; other still-new posts follow in reverse-chronological order.
-3. Fill the remaining featured slots with the strongest existing posts by Plausible performance, preferring posts that are strong in both 30-day and 90-day views.
-4. Keep exactly 4 posts with numeric `featured` values and remove `featured` from posts that fall out of the homepage set.
-5. Give each featured post a different `accent` color so the homepage cards are visually distinct.
-6. Use badges only when they are still accurate, such as `new: true` for the latest less-than-2-week-old post or `popular: true` for data-backed high-traffic posts.
+1. Query Plausible top pages for `jonmagic.com` with 30-day and 90-day ranges, even when all 4 featured slots are filled by posts less than 2 weeks old.
+2. Give top billing to posts less than 2 weeks old. The newest post should be `featured: 1` with `new: true`; other still-new posts follow in reverse-chronological order without `new: true`.
+3. Fill any remaining featured slots with the strongest existing posts by Plausible performance, preferring posts that are strong in both 30-day and 90-day views.
+4. Check every non-latest featured post (including still-new <2-week-old posts in slots 2–4) against 30-day and 90-day Plausible traffic and set `popular: true` whenever its traffic is data-backed against the site's top posts.
+5. Keep exactly 4 posts with numeric `featured` values and remove `featured` from posts that fall out of the homepage set.
+6. Give each featured post a different `accent` color so the homepage cards are visually distinct.
+7. Use badges only when they are still accurate, such as `new: true` for the latest less-than-2-week-old post and `popular: true` for any non-latest featured post with data-backed high traffic.
 
 ## Project skills
 
