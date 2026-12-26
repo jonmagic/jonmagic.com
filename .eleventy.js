@@ -14,8 +14,9 @@ const githubAlerts = require('./src/_build/markdown-it-github-alerts');
 const AVATAR_WEIGHTS = {
   'IMG_6275.webp': 3,
   'headshot.webp': 3,
+  'jonmagic-2023-01-18.webp': 3,
+  'jonmagic-flower.webp': 3,
   'jonmagic-max-impact.webp': 3,
-  'jonmagic-muppet.webp': 3,
   'jonmagic-tiger-small.webp': 3
 };
 
