@@ -4,8 +4,6 @@ date: 2026-12-11
 tags: [post]
 description: Sorting 25 years of files while installing a backyard slide, reading about Shopify's 90-day Rust rewrite, and revisiting old decisions now that testing them is so much cheaper.
 accent: green
-featured: 1
-new: true
 further_thinking:
   - date: 2023-03-28
     title: "X's Astro Teller on Managing Moonshot Innovation"
