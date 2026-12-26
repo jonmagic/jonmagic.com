@@ -10,6 +10,15 @@ if (markdownItEmoji.default) markdownItEmoji = markdownItEmoji.default;
 
 const githubAlerts = require('./src/_build/markdown-it-github-alerts');
 
+// The header picks one entry uniformly. Unlisted avatars get one entry each.
+const AVATAR_WEIGHTS = {
+  'IMG_6275.webp': 3,
+  'headshot.webp': 3,
+  'jonmagic-max-impact.webp': 3,
+  'jonmagic-muppet.webp': 3,
+  'jonmagic-tiger-small.webp': 3
+};
+
 // Configuration for contribution graph cropping
 const CROP_CONFIG = {
   gridWidth: 120,
@@ -219,13 +228,14 @@ module.exports = function(eleventyConfig) {
     const outputSite = path.join(__dirname, '_site/avatars.json');
     const files = fs.readdirSync(avatarsDir);
     const avatars = files.filter(f => f.endsWith('.webp'));
+    const rotation = avatars.flatMap(file => Array(AVATAR_WEIGHTS[file] ?? 1).fill(file));
     try {
       fs.mkdirSync(path.join(__dirname, '_site'), { recursive: true });
-      fs.writeFileSync(outputSite, JSON.stringify(avatars, null, 2));
+      fs.writeFileSync(outputSite, JSON.stringify(rotation, null, 2));
+      console.log(`Wrote ${avatars.length} avatars across ${rotation.length} entries to avatars.json`);
     } catch (e) {
       console.warn('Could not write avatars.json to _site:', e);
     }
-    console.log(`Wrote ${avatars.length} avatars to avatars.json`);
 
     // Generate postCropData.json
     generatePostCropData();
